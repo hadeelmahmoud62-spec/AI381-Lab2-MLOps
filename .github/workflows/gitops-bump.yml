@@ -2,9 +2,11 @@ name: GitOps Image Bump
 
 on:
   workflow_run:
-    workflows: ["Push image to GHCR"]
+    workflows: ["Docker Publish"]
     types:
       - completed
+    branches:
+      - lab5
 
 permissions:
   contents: write
@@ -13,6 +15,7 @@ jobs:
   update-manifest:
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout lab5
         uses: actions/checkout@v4
@@ -20,13 +23,15 @@ jobs:
           ref: lab5
 
       - name: Update image tag
+        env:
+          IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
         run: |
-          sed -i "s|image: .*|image: ghcr.io/hadeelmahmoud62-spec/ai381-lab2-mlops:latest|" deploy/base/deployment.yaml
+          sed -i "s|image: .*|image: ghcr.io/hadeelmahmoud62-spec/ai381-lab2-mlops:${IMAGE_TAG}|" deploy/base/deployment.yaml
 
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add deploy/base/deployment.yaml
-          git commit -m "chore(gitops): update image tag" || echo "No changes"
+          git commit -m "chore(gitops): update image tag [skip ci]" || echo "No changes"
           git push
