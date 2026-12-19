@@ -7,4 +7,3 @@ resources:
   - hpa.yaml
   - httproute.yaml
   - servicemonitor.yaml
-  - slo.yaml

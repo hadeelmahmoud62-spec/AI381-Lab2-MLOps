@@ -22,7 +22,8 @@ spec:
         - name: churn-api
           image: ghcr.io/hadeelmahmoud62-spec/ai381-lab2-mlops:latest
           ports:
-            - containerPort: 8000
+            - name: http
+              containerPort: 8000
           resources:
             requests:
               cpu: 100m
