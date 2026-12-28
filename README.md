@@ -84,3 +84,69 @@ Docker
 GitHub Actions
 Trivy
 GitHub Container Registry
+
+---
+
+# Lab 6 – Local LLM Gateway, RAG and Evaluation
+
+This branch extends the churn prediction project with a local, bilingual LLM gateway.
+
+## Architecture
+
+- **FastAPI gateway:** exposes the chat, health, readiness and Prometheus metrics endpoints on port 8001.
+- **Local model runtime:** Ollama, configured by default to use `qwen2.5:1.5b`.
+- **Retrieval:** retrieves relevant bilingual churn notes from `llm/knowledge/`.
+- **Tool integration:** optionally calls the existing churn prediction API when customer input is supplied.
+- **Guardrails:** checks Arabic and English input for empty/oversized prompts, common prompt-injection patterns and possible PII; output is length-limited.
+- **Evaluation:** a 20-question bilingual golden set and deterministic offline retrieval-relevance gate.
+- **Observability:** Prometheus request/latency metrics, benchmark script, and optional MLflow tracing helper.
+
+## Run Lab 6 locally
+
+Start the existing churn API on port 8000 first if you want to demonstrate the prediction tool. Then, from the repository root:
+
+```bash
+cd llm
+docker compose up --build -d
+docker compose exec ollama ollama pull qwen2.5:1.5b
+```
+
+Check the gateway:
+
+```bash
+curl http://localhost:8001/health
+curl http://localhost:8001/ready
+curl -X POST http://localhost:8001/chat \
+  -H "Content-Type: application/json" \
+  -d '{"prompt":"Explain customer churn in simple words / اشرح معنى ترك العملاء"}'
+curl http://localhost:8001/metrics
+```
+
+Open the interactive API documentation at `http://localhost:8001/docs`.
+
+Stop the services:
+
+```bash
+docker compose down
+```
+
+## Validate tests and evaluation
+
+From the repository root:
+
+```bash
+cd llm
+PYTHONPATH=. pytest -q tests evaluation
+python evaluation/evaluate.py
+python benchmark.py --url http://localhost:8001
+```
+
+The evaluator uses a deterministic retrieval-relevance heuristic; it is **not** an external or LLM-based judge. The benchmark reports response latency and approximate characters per second, not true model tokens per second.
+
+## CI/CD and GitOps
+
+- `LLM gateway CI` runs the LLM tests and offline evaluation on changes to `llm/` in `lab6`, then builds the gateway container.
+- `Docker Publish` builds and scans the repository image with Trivy before publishing it to GHCR for pushes to `main`, `lab5` or `lab6`.
+- The default-branch GitOps workflow listens for successful Docker Publish runs from `lab5` or `lab6`, then updates the image tag in the `lab5` deployment manifest.
+
+See `llm/README.md` for LLM-specific setup details.

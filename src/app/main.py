@@ -3,6 +3,7 @@ from pathlib import Path
 import joblib
 import pandas as pd
 from fastapi import FastAPI
+from prometheus_fastapi_instrumentator import Instrumentator
 from pydantic import BaseModel, ConfigDict, Field
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -28,6 +29,7 @@ class Customer(BaseModel):
 
 
 app = FastAPI(title="AI381 Lab 2 Churn API")
+Instrumentator().instrument(app).expose(app, endpoint="/metrics")
 
 model = joblib.load(MODEL_PATH)
 

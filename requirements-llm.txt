@@ -1,0 +1,2 @@
+# Additional dependencies for AI381 Lab 6 LLM gateway, RAG, tracing and evaluation.
+-r llm/requirements.txt

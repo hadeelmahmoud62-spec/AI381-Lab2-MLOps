@@ -1,0 +1,26 @@
+name: Lab 6 LLM image (Option B)
+on:
+  push:
+    branches: [lab6]
+    paths: ["llm/**", ".github/workflows/llm-image.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: docker/login-action@f4ef78c080cd8ba55a85445d5b36e214a81df20a
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set lowercase image name
+        run: echo "IMAGE_NAME=ghcr.io/${GITHUB_REPOSITORY,,}-llm:${GITHUB_SHA}" >> "$GITHUB_ENV"
+      - uses: docker/build-push-action@ca877d9245402d1537745e0e356eab47c3520991
+        with:
+          context: ./llm
+          push: true
+          tags: ${{ env.IMAGE_NAME }}

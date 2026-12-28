@@ -1,0 +1,27 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["11434:11434"]
+    volumes: ["ollama:/root/.ollama"]
+    restart: unless-stopped
+  model-pull:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["until ollama list >/dev/null 2>&1; do sleep 2; done; ollama pull ${OLLAMA_MODEL:-qwen2.5:3b}"]
+    env_file: [.env]
+    depends_on: [ollama]
+    restart: "no"
+  llm-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway
+    ports: ["8001:8001"]
+    env_file: [.env]
+    environment:
+      OLLAMA_URL: http://ollama:11434
+    depends_on: [ollama]
+    restart: unless-stopped
+volumes:
+  ollama:

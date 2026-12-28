@@ -1,0 +1,102 @@
+[
+  {
+    "question": "What is customer churn?",
+    "expected": "Customer churn means a customer stops using a service.",
+    "language": "en"
+  },
+  {
+    "question": "What is tenure?",
+    "expected": "Tenure is how long a customer has used the service.",
+    "language": "en"
+  },
+  {
+    "question": "Why can high monthly fees matter?",
+    "expected": "High monthly fees can be associated with higher churn risk.",
+    "language": "en"
+  },
+  {
+    "question": "What is a month-to-month contract?",
+    "expected": "A month-to-month contract can be cancelled monthly.",
+    "language": "en"
+  },
+  {
+    "question": "Do support calls prove a customer will leave?",
+    "expected": "No. Support calls are a risk signal, not proof.",
+    "language": "en"
+  },
+  {
+    "question": "What does a churn probability mean?",
+    "expected": "It is a model estimate, not a certainty.",
+    "language": "en"
+  },
+  {
+    "question": "Name two churn risk signals.",
+    "expected": "Short tenure and repeated support calls are possible signals.",
+    "language": "en"
+  },
+  {
+    "question": "Can a model guarantee churn?",
+    "expected": "No, a model cannot guarantee future behavior.",
+    "language": "en"
+  },
+  {
+    "question": "What is retrieval augmented generation?",
+    "expected": "RAG retrieves relevant context before generating an answer.",
+    "language": "en"
+  },
+  {
+    "question": "Why evaluate a model?",
+    "expected": "Evaluation measures quality and detects regressions.",
+    "language": "en"
+  },
+  {
+    "question": "ما معنى ترك العملاء؟",
+    "expected": "هو توقف العميل عن استخدام الخدمة.",
+    "language": "ar"
+  },
+  {
+    "question": "هل احتمال ترك العميل حقيقة مؤكدة؟",
+    "expected": "لا، هو تقدير من النموذج وليس تأكيداً.",
+    "language": "ar"
+  },
+  {
+    "question": "ما المقصود بمدة اشتراك العميل؟",
+    "expected": "هي الفترة التي استخدم فيها العميل الخدمة.",
+    "language": "ar"
+  },
+  {
+    "question": "هل كثرة اتصالات الدعم قد تكون إشارة خطر؟",
+    "expected": "نعم، قد تكون إشارة لكنها لا تثبت المغادرة.",
+    "language": "ar"
+  },
+  {
+    "question": "لماذا نهتم برسوم الاشتراك الشهرية؟",
+    "expected": "قد ترتبط الرسوم المرتفعة بزيادة احتمال ترك الخدمة.",
+    "language": "ar"
+  },
+  {
+    "question": "ما فائدة استرجاع المعلومات RAG؟",
+    "expected": "يجلب معلومات مرتبطة بالسؤال قبل صياغة الإجابة.",
+    "language": "ar"
+  },
+  {
+    "question": "هل النموذج يتنبأ بالمستقبل بيقين؟",
+    "expected": "لا، يقدم تقديراً احتماليا فقط.",
+    "language": "ar"
+  },
+  {
+    "question": "ما هي فائدة تقييم النموذج؟",
+    "expected": "قياس الجودة واكتشاف تراجع الأداء.",
+    "language": "ar"
+  },
+  {
+    "question": "هل العقد الشهري قابل للإلغاء؟",
+    "expected": "عادة يمكن إلغاؤه على أساس شهري.",
+    "language": "ar"
+  },
+  {
+    "question": "ما معنى مؤشر خطر؟",
+    "expected": "إشارة قد ترتبط بالمخاطر وليست دليلاً قاطعاً.",
+    "language": "ar"
+  }
+]
