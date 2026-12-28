@@ -53,9 +53,12 @@ def answer_question(question: str, customer: dict | None = None) -> dict:
         candidate = customer or _customer_from_question(question)
         wants_prediction = bool(re.search(r"\b(will .* leave|predict .* churn|churn probability|use the churn tool|use predict_churn)\b|هل .* سيترك|توقع .* المغادرة", question, re.I))
         if candidate and wants_prediction:
+            tool_calls.append({"name": "predict_churn", "arguments": candidate})
             with _span("predict_churn", {"customer": candidate}):
-                tool_result = predict_churn(candidate)
-                tool_calls.append({"name": "predict_churn", "arguments": candidate})
+                try:
+                    tool_result = predict_churn(candidate)
+                except httpx.HTTPError as exc:
+                    tool_result = {"error": str(exc), "status": "tool_unavailable"}
         messages = [
             {"role": "system", "content": "Answer in the user's language. Use only supplied retrieved context for company facts. A churn probability is an estimate, never certainty. Explain any supplied prediction result."},
             {"role": "user", "content": f"Question: {question}\n\nRetrieved context:\n{context}\n\nPrediction tool result: {json.dumps(tool_result) if tool_result else 'not called'}"},

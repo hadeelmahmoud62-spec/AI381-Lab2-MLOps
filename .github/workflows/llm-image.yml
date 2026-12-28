@@ -17,8 +17,10 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set lowercase image name
+        run: echo "IMAGE_NAME=ghcr.io/${GITHUB_REPOSITORY,,}-llm:${GITHUB_SHA}" >> "$GITHUB_ENV"
       - uses: docker/build-push-action@ca877d9245402d1537745e0e356eab47c3520991
         with:
           context: ./llm
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/${{ github.event.repository.name }}-llm:${{ github.sha }}
+          tags: ${{ env.IMAGE_NAME }}
