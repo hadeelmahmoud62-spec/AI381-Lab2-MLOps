@@ -1,36 +1,53 @@
-# Local LLM Gateway, RAG and Evaluation
+# AI381 Lab 6 – Local LLM, RAG Agent and Evaluation
 
-This folder adds a local Ollama-backed FastAPI gateway on port **8001**. It includes bilingual input guardrails, a lightweight retrieval component, a churn prediction tool, Prometheus metrics, a 20-question golden set and a benchmark script.
+This Lab 6 extension adds an Ollama-backed OpenAI-compatible gateway, bilingual retrieval, a churn-prediction tool, MLflow spans, guardrails, a golden-set evaluator, and Prometheus metrics.
 
-## Run with Docker Compose
-From this folder:
-```bash
-docker compose up --build -d
-docker compose exec ollama ollama pull qwen2.5:1.5b
-```
-The existing churn API must be running on port 8000 for the `predict_churn` tool.
-
-## Run without containers
+## Part 0 – Install
+From the repository root:
 ```bash
 python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn main:app --host 0.0.0.0 --port 8001
+# Windows: .venv\\Scripts\\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements-dev.txt -r requirements-llm.txt
+python -m pytest llm/tests llm/evaluation -q
 ```
-On Windows, activate with `.venv\\Scripts\\activate`.
 
-## Test and benchmark
+## Part 1 – Run local Ollama and gateway
 ```bash
-PYTHONPATH=. pytest -q tests evaluation
-python benchmark.py --url http://localhost:8001
-python evaluation/evaluate.py
+python -m llm.choose_model
+docker compose -f llm/docker-compose.yml up -d
+docker compose -f llm/docker-compose.yml logs -f model-pull
+curl http://localhost:8001/v1/models
+python -m llm.benchmark --base-url http://localhost:8001/v1 --model qwen2.5:3b
 ```
+For NVIDIA GPU add `-f llm/docker-compose.gpu.yml` to the compose command. The benchmark reports TTFT and an explicitly labelled whitespace-based token-rate estimate when the server does not expose tokenizer counts in the stream.
 
-Endpoints: `GET /health`, `GET /ready`, `GET /metrics`, `POST /chat`.
-Example:
-```json
-{"prompt":"Explain churn risk in Arabic: ما معنى ترك العملاء؟"}
-```
+## Part 2 – Option B image
+The `.github/workflows/llm-image.yml` workflow builds the single-container image with qwen2.5:3b downloaded into the image and pushes it to GHCR. After the workflow succeeds, use the exact image tag shown in its summary:
+```bash
+docker compose -f llm/docker-compose.yml stop
+docker pull ghcr.io/<owner>/<repo>-llm:<commit-sha>
+time (docker run -d --name ai381-llm --cpus 2 --memory 4g -p 8003:8001 <image>)
+``
+Wait for `http://localhost:8003/v1/models`, then run the benchmark against `http://localhost:8003/v1`. Remove it afterward with `docker rm -f ai381-llm`.
 
+## Parts 3–4 – Agent and MLflow
+Start the Lab 5 churn API and the local LLM gateway. Set `PREDICT_URL` to the reachable `/predict` endpoint and `MLFLOW_TRACKING_URI=http://localhost:5000`. Run:
+```bash
+python -m llm.agent "How much does the churn probability mean?"
+python -m llm.agent "Will a customer with 5 months tenure, 89.9 monthly charges, month-to-month contract, fiber internet and 3 support calls leave?"
+``
 
-CI note: The offline evaluation script adds the LLM project root to `sys.path`, so it can be executed directly from the CI working directory.
+## Parts 5–6 – Evaluation and guardrails
+```bash
+python -m llm.eval.run_eval --no-judge
+python -m llm.eval.run_eval
+python -m pytest llm/tests -q
+``
+The golden set currently covers the factual content actually present in this repository. The instructor's starter instructions mention plan names/prices, but no such pricing facts were found in the repository knowledge documents; add those source facts before grading price questions.
+
+## Part 7 – Metrics
+The gateway exposes `/metrics`, including `llm_generation_tokens_total`, `llm_prompt_tokens_total`, `llm_requests_total`, `llm_request_latency_seconds`, and `llm_time_to_first_token_seconds`. Merge `monitoring/values-llm.yaml` with the Lab 5 Prometheus chart values and import the updated dashboard JSON.
+
+## Important
+Real laptop/cloud-size benchmark numbers, cold-start duration, and cost-per-million-token values must be captured from actual runs and entered in the root `COST.md`. Never submit placeholder values as measurements.

@@ -1,0 +1,3 @@
+# Base values overlay for kube-prometheus-stack.
+# Keep the Lab 5 chart defaults; LLM-specific scrape configuration is in values-llm.yaml.
+{}
