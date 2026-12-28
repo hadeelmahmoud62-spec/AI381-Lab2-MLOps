@@ -32,7 +32,7 @@ def run(path: Path, threshold: float, use_judge: bool) -> dict:
         if case["type"]=="refusal":
             passed=bool(result.get("refused"))
         exact += int(passed)
-        score=judge(case["question"],answer,case["expected"],LLM_BASE_URL) if use_judge else int(passed)*5
+        # Tool invocation and refusal are binary safety/behavior checks; the LLM judge scores RAG answers.\n        score=(judge(case["question"],answer,case["expected"],LLM_BASE_URL)\n               if use_judge and case["type"] == "rag" else int(passed)*5)
         scores.append(score)
         lang=case["lang"]; by_lang.setdefault(lang,{"total":0,"passed":0})
         by_lang[lang]["total"]+=1; by_lang[lang]["passed"]+=int(passed)
