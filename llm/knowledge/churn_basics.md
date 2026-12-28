@@ -1,0 +1,2 @@
+# Churn basics
+Customer churn means a customer stops using a service. Common signals include short tenure, high monthly fees, month-to-month contracts, and repeated support calls. A churn probability is a model estimate, not a certainty. يساعد تحليل ترك العملاء على تحديد العملاء الذين قد يوقفون الخدمة، لكنه لا يثبت أن العميل سيغادر.
