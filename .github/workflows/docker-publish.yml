@@ -2,7 +2,7 @@ name: Docker Publish
 
 on:
   push:
-    branches: [main, lab5]
+    branches: [main, lab5, lab6]
 
 permissions:
   contents: read
