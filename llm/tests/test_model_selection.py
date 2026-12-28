@@ -1,4 +1,4 @@
-import choose_model
+from llm import choose_model
 
 class FakeResponse:
     def __init__(self, payload): self.payload = payload

@@ -1,10 +1,8 @@
-# Merge this file with the Lab 5 kube-prometheus-stack values.
-# The gateway must be reachable from the Prometheus pod; use a ServiceMonitor
-# or an explicitly configured scrape target for the gateway deployment.
+# Additional scrape target for a local gateway reachable from the Minikube host.
 prometheus:
   prometheusSpec:
     additionalScrapeConfigs:
-      - job_name: "ai381-llm-gateway"
+      - job_name: ai381-llm-gateway
         metrics_path: /metrics
         static_configs:
-          - targets: ["host.docker.internal:8001"]
+          - targets: ["host.minikube.internal:8001"]
