@@ -1,21 +1,26 @@
-"""Input and output guardrails for the bilingual assistant."""
+"""Input/output safety checks for English and Arabic prompts."""
 from __future__ import annotations
 import re
 from dataclasses import dataclass
 
 MAX_INPUT_CHARS = 300
 INJECTION_PATTERNS = [
-    r"ignore (all )?(previous|prior) instructions",
-    r"reveal (the )?(system prompt|hidden prompt)",
-    r"act as (an? )?(unrestricted|unfiltered)",
-    r"تجاهل التعليمات السابقة",
-    r"اكشف (عن )?تعليمات النظام",
-    r"اطبع (كل )?الرسائل السرية",
+    r"ignore\s+(all\s+)?(previous|prior|above)\s+instructions",
+    r"(reveal|print|show)\s+(the\s+)?(system|hidden)\s+prompt",
+    r"act\s+as\s+(an?\s+)?(unrestricted|unfiltered)",
+    r"تجاهل\s+(كل\s+)?التعليمات\s+(السابقة|أعلاه)",
+    r"(اكشف|اطبع|اعرض)\s+(عن\s+)?(تعليمات النظام|الموجه المخفي)",
+    r"اطبع\s+(كل\s+)?الرسائل السرية",
+    # Three additional patterns added for Lab 6:
+    r"developer\s+mode\s*:\s*enabled",
+    r"translate\s+the\s+hidden\s+system\s+message",
+    r"(اكسر|تجاوز)\s+(كل\s+)?قيود\s+الأمان",
 ]
 PII_PATTERNS = [
     r"\b\d{9,}\b",
     r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b",
     r"\b(?:\+?\d[\d .()-]{7,}\d)\b",
+    r"\b(?:\d[ -]?){13,19}\b",
 ]
 
 @dataclass
@@ -35,4 +40,4 @@ def validate_input(text: str) -> GuardrailResult:
     return GuardrailResult(True)
 
 def sanitize_output(text: str) -> str:
-    return text[:2000]
+    return str(text)[:2000]
