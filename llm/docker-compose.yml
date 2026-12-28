@@ -1,0 +1,16 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["11434:11434"]
+    volumes: ["ollama:/root/.ollama"]
+  llm-gateway:
+    build: .
+    ports: ["8001:8001"]
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: qwen2.5:1.5b
+      PREDICT_URL: http://host.docker.internal:8000/predict
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on: [ollama]
+volumes:
+  ollama:
