@@ -31,11 +31,11 @@ def predict_churn(customer: dict) -> dict:
 
 def _customer_from_question(question: str) -> dict | None:
     # Accept both "5 months tenure" and "tenure 5 months" phrasings.
-    tenure = re.search(r"(\\d+)\\s*months?\\s*tenure|tenure\\s*(\\d+)\\s*months?", question, re.I)
-    charges = re.search(r"([0-9]+(?:\\.[0-9]+)?)\\s*monthly charges|monthly charges\\s*([0-9]+(?:\\.[0-9]+)?)", question, re.I)
+    tenure = re.search(r"(\d+)\\s*months?\\s*tenure|tenure\\s*(\d+)\\s*months?", question, re.I)
+    charges = re.search(r"([0-9]+(?:\.[0-9]+)?)\\s*monthly charges|monthly charges\\s*([0-9]+(?:\.[0-9]+)?)", question, re.I)
     if not tenure or not charges:
         return None
-    calls = re.search(r"(\\d+)\\s*support calls", question, re.I)
+    calls = re.search(r"(\d+)\\s*support calls", question, re.I)
     tenure_value = tenure.group(1) or tenure.group(2)
     fee_value = charges.group(1) or charges.group(2)
     return {"tenure_months": int(tenure_value), "monthly_fee": float(fee_value),
