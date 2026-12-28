@@ -27,9 +27,9 @@ The `.github/workflows/llm-image.yml` workflow builds the single-container image
 ```bash
 docker compose -f llm/docker-compose.yml stop
 docker pull ghcr.io/<owner>/<repo>-llm:<commit-sha>
-time (docker run -d --name ai381-llm --cpus 2 --memory 4g -p 8003:8001 <image>)
+time (docker run -d --name ai381-llm --cpus 2 --memory 4g -p 8003:11434 <image>)
 ``
-Wait for `http://localhost:8003/v1/models`, then run the benchmark against `http://localhost:8003/v1`. Remove it afterward with `docker rm -f ai381-llm`.
+The cloud-size image is the Ollama server itself (the model is baked in), so wait for `http://localhost:8003/v1/models`, then run the benchmark against `http://localhost:8003/v1`. Remove it afterward with `docker rm -f ai381-llm`.
 
 ## Parts 3–4 – Agent and MLflow
 Start the Lab 5 churn API and the local LLM gateway. Set `PREDICT_URL` to the reachable `/predict` endpoint and `MLFLOW_TRACKING_URI=http://localhost:5000`. Run:
