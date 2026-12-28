@@ -44,7 +44,7 @@ python -m llm.eval.run_eval --no-judge
 python -m llm.eval.run_eval
 python -m pytest llm/tests -q
 ``
-The golden set currently covers the factual content actually present in this repository. The instructor's starter instructions mention plan names/prices, but no such pricing facts were found in the repository knowledge documents; add those source facts before grading price questions.
+The golden set contains 20 cases: 10 plan/price, 4 cancellation/retention, 2 privacy, 2 tool, and 2 refusal cases, including 8 Arabic questions. The retriever reads the instructor-provided bilingual source documents from `llm/docs/`.
 
 ## Part 7 – Metrics
 The gateway exposes `/metrics`, including `llm_generation_tokens_total`, `llm_prompt_tokens_total`, `llm_requests_total`, `llm_request_latency_seconds`, and `llm_time_to_first_token_seconds`. Merge `monitoring/values-llm.yaml` with the Lab 5 Prometheus chart values and import the updated dashboard JSON.
