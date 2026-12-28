@@ -20,7 +20,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: churn-api
-          image: ghcr.io/hadeelmahmoud62-spec/ai381-lab2-mlops:d795039e14bc5bef2adad6411856dd6b10f97025
+          image: ghcr.io/hadeelmahmoud62-spec/ai381-lab2-mlops:318ca963a440d6d912d965747617d0af22f8e89c
           ports:
             - name: http
               containerPort: 8000
