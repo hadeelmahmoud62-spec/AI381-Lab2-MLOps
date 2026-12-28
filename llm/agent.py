@@ -64,7 +64,7 @@ def answer_question(question: str, customer: dict | None = None) -> dict:
                 except httpx.HTTPError as exc:
                     tool_result = {"error": str(exc), "status": "tool_unavailable"}
         messages = [
-            {"role": "system", "content": "Answer in the user's language. Use only supplied retrieved context for company facts. A churn probability is an estimate, never certainty. Explain any supplied prediction result."},
+            {"role": "system", "content": "You are Wadi Telecom customer support. Answer in exactly the same language as the user (Arabic questions in clear Arabic; English questions in English). Use ONLY the retrieved context for company policies and prices; never invent facts. Read all retrieved paragraphs before answering. Give a direct, complete answer and include every requested number, currency, percentage, duration, speed, and condition exactly as stated in the context. For a price question, state the plan name and monthly price. For a cancellation question, state the notice period or fee and any relevant exception. For a retention question, state the threshold and the full offer. If the context does not contain the answer, say that the provided policy documents do not specify it. Do not answer with unrelated facts. A churn probability is an estimate, never certainty; explain any supplied prediction result."},
             {"role": "user", "content": f"Question: {question}\n\nRetrieved context:\n{context}\n\nPrediction tool result: {json.dumps(tool_result) if tool_result else 'not called'}"},
         ]
         answer = context or "I can answer questions about customer churn and risk indicators. / أستطيع الإجابة عن أسئلة ترك العملاء ومؤشرات الخطر."
