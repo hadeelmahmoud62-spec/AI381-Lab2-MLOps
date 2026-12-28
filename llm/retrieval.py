@@ -6,7 +6,7 @@ try:
     from .settings import ROOT
 except ImportError:
     from settings import ROOT
-DOCS_DIR = ROOT / "knowledge"
+DOCS_DIR = ROOT / "docs"
 def _terms(text: str) -> set[str]:
     return {x.casefold() for x in re.findall(r"[\w\u0600-\u06ff]+", text) if len(x) > 1}
 def retrieve(question: str, top_k: int = 3) -> list[dict[str, str | int]]:
