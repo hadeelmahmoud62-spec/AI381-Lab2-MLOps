@@ -31,3 +31,6 @@ Example:
 ```json
 {"prompt":"Explain churn risk in Arabic: ما معنى ترك العملاء؟"}
 ```
+
+
+CI note: The offline evaluation script adds the LLM project root to `sys.path`, so it can be executed directly from the CI working directory.
